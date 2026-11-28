@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#3f51b5">
+    <meta name="description" content="Long Shadow Image Studio is a free online editor for creating long shadows and solid extrusions in images. Adjust direction, length, opacity, and color, and export the result.">
+    <meta name="keywords" content="long shadow, long shadow generator, long shadow inahe studio, long shadow effect, silhouette extrusion, long shadow PNG, graphic design">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="googlebot" content="index, follow">
+    <meta name="application-name" content="Long Shadow Image Studio">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Long Shadow Image Studio</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Long Shadow Image Studio">
+    <meta property="og:title" content="Long Shadow Image Studio">
+    <meta property="og:description" content="Create long shadow effects in images with controls for direction, length, opacity, and color. Export the results for free from your browser.">
+    <meta property="og:locale" content="es_AR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Long Shadow Image Studio">
+    <meta name="twitter:description" content="Free online editor to create long shadows in images.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg
+																				xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233f51b5'/%3E%3Cpath d='M18 13h10v28h20v10H18z' fill='white'/%3E%3C/svg%3E">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Long Shadow Image Studio",
+        "description": "Free online editor for creating long shadows and solid extrusions in images.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a modern browser with support for HTML5 Canvas.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "inLanguage": "en"
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header class="appbar">
+      <button id="menuBtn" class="icon-button" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <i class="material-icons">menu</i>
+      </button>
+      <div class="app-title">Long Shadow Image Studio</div>
+      <div class="bar-spacer"></div>
+      <span class="bar-caption">Simulated Reality Soft</span>
+      <div class="toolbar-menu-wrap">
+        <button id="moreBtn" class="icon-button" type="button" aria-label="Más opciones" aria-expanded="false" aria-haspopup="true">
+          <i class="material-icons">more_vert</i>
+        </button>
+        <nav id="popupMenu" class="popup-menu" aria-label="Más opciones">
+          <a href="https://github.com/SimulatedRealitySoft/LSIS" target="_blank" rel="noopener noreferrer">
+            <i class="material-icons">code</i>
+            <span>GitHub</span>
+          </a>       
+        </nav>
+      </div>
+    </header>
+    <div id="drawerScrim" class="drawer-scrim"></div>
+    <aside id="drawer" class="drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div class="drawer-avatar">SRS</div>
+        <div class="drawer-header-title">Long Shadow Image Studio<br>
+          <span style="font-size:12px;font-weight:400;opacity:.9">Simulated Reality Soft</span>
+        </div>
+      </div>
+      <nav class="drawer-list" aria-label="Main Menu">
+        <a class="drawer-item active" data-drawer-action="editor">
+          <i class="material-icons">photo_size_select_large</i>
+          <span>Editor</span>
+        </a>
+        <a class="drawer-item" data-drawer-action="upload">
+          <i class="material-icons">add_photo_alternate</i>
+          <span>Select image</span>
+        </a>
+        <a class="drawer-item" data-drawer-action="settings">
+          <i class="material-icons">tune</i>
+          <span>Configuration</span>
+        </a>
+        <div class="drawer-divider"></div>
+        <a class="drawer-item" data-drawer-action="about">
+          <i class="material-icons">info_outline</i>
+          <span>About</span>
+        </a>
+      </nav>
+    </aside>
+    <main class="workspace">     
+      <div class="content-grid">
+        <section class="panel upload-panel">
+          <div class="panel-heading">
+            <div class="heading-icon">
+              <i class="material-icons">image</i>
+            </div>
+            <div>
+              <h2>input image</h2>
+              <p>Select the image you want to edit</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="upload-area">
+              <label class="btn waves-effect waves-light upload-button" for="fileInput">
+                <i class="material-icons left">file_upload</i>Select image </label>
+              <input id="fileInput" type="file" accept="image/*">
+              <p>To precisely process the shadow, use a PNG with a transparent background.</p>
+            </div>
+          </div>
+        </section>
+        <section class="panel preview-panel">
+          <div class="preview-head">
+            <h2>Preview</h2>
+            <span class="image-info" id="imageInfo">No image</span>
+          </div>
+          <div class="stage">
+            <div class="empty" id="empty">
+              <i class="material-icons">image</i>
+              <strong>Your image will appear here</strong>
+              <span>Select an image to begin.</span>
+            </div>
+            <canvas id="preview" hidden></canvas>
+          </div>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </section>
+        <section class="panel controls-panel">
+          <div class="panel-heading">
+            <div class="heading-icon">
+              <i class="material-icons">tune</i>
+            </div>
+            <div>
+              <h2>Shadow settings</h2>
+              <p>Customize the appearance of the shadow</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="subheading" style="margin-top:0">Long shadow</div>
+            <div class="field">
+              <label for="angle">Direction <output id="angleVal">45°</output>
+              </label>
+              <input id="angle" type="range" min="0" max="359" value="45">
+            </div>
+            <div class="field">
+              <label for="length">Length <output id="lengthVal">350 px</output>
+              </label>
+              <input id="length" type="range" min="0" max="1000" value="350">
+            </div>
+            <div class="field">
+              <label for="opacity">Opacity <output id="opacityVal">77%</output>
+              </label>
+              <input id="opacity" type="range" min="0" max="100" value="77">
+            </div>
+            <div class="field row">
+              <label for="shadowColor">Shadow color</label>
+              <input id="shadowColor" type="color" value="#000000">
+            </div>
+            <div class="field">
+              <label for="padding">Outer margin <output id="paddingVal">30 px</output>
+              </label>
+              <input id="padding" type="range" min="0" max="300" value="30">
+            </div>
+            <div class="field row">
+              <label for="background">Background</label>
+              <select class="browser-default" id="background">
+                <option value="transparent">Transparent</option>
+                <option value="white">White</option>
+                <option value="black">Black</option>
+              </select>
+            </div>
+            <div class="actions">
+              <button class="btn secondary" id="resetBtn" type="button">
+                <i class="material-icons">refresh</i>Reset </button>
+              <button class="btn primary-action" id="exportBtn" type="button" disabled>
+                <i class="material-icons">file_download</i>
+                <span id="exportText">Export</span>
+              </button>
+            </div>
+            <p class="helper">The preview is processed at a lower resolution for faster response.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="aboutModal" class="modal about-modal">
+    <div class="modal-content">
+      <div class="about-header">
+        
+        <div>
+          <h4>Long Shadow Image Studio</h4>
+          <span>Simulated Reality Soft</span>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <p>
+          A free online tool for creating long shadows and solid
+          extrusions in images. This tool is completely free to use and can be used for both personal and commercial purposes without the need to give credit or require a license (although mentioning it is appreciated).
+   
+        </p>
+
+        <div class="about-divider"></div>
+
+        <p class="about-footer">
+          Programming: Diego Calveyra.
+        </p>
+        <p class="about-footer">
+          This project was made possible thanks to: My girlfriend Diana Dominguez, who gives me the strength to keep going every day ❤️.
+        </p>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="modal-close btn-flat">CLOSE</button>
+    </div>
+  </div>
+  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
